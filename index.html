@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatica NG - Tienda de Tecnología</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="Logo">
+            <h1>INFORMATICA NG</h1>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#multimedia">Showroom</a></li>
+                <li><a href="#resenas">Reseñas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li>
+                    <button type="button" id="btn-abrir-carrito" class="btn-carrito-nav" aria-label="Abrir carrito de compras">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Carrito</span>
+                        <span id="contador-carrito" class="contador-badge">0</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PANEL / MODAL DEL CARRITO -->
+    <aside id="panel-carrito" class="panel-carrito oculto" aria-label="Carrito de compras">
+        <div class="panel-carrito-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Tu Carrito</h3>
+            <button type="button" id="btn-cerrar-carrito" class="btn-cerrar" aria-label="Cerrar carrito">&times;</button>
+        </div>
+        <div id="items-carrito" class="items-carrito">
+            <p class="carrito-vacio">Tu carrito está vacío.</p>
+        </div>
+        <div class="panel-carrito-footer">
+            <div class="total-carrito">
+                <span>Total:</span>
+                <strong id="total-carrito">$0.00</strong>
+            </div>
+            <div class="acciones-carrito">
+                <button type="button" id="btn-vaciar-carrito" class="btn-secundario">Vaciar</button>
+                <button type="button" id="btn-finalizar-compra" class="btn-comprar">Finalizar consulta</button>
+            </div>
+            <p id="mensaje-carrito" class="mensaje-feedback" role="status"></p>
+        </div>
+    </aside>
+    <div id="overlay-carrito" class="overlay-carrito oculto"></div>
+
+    <main class="productos-container">
+        
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio" class="productos-header">
+            <h2>Bienvenidos a Informática NG</h2>
+            <p>Encuentra los mejores componentes y equipos informáticos al mejor precio.</p>
+        </section>
+
+        <!-- SECCIÓN PRODUCTOS (Cargados desde Fetch API + Carrito) -->
+        <section id="productos">
+            <h3 class="subtitulo-seccion">Nuestros Productos</h3>
+            <p id="estado-productos" class="estado-carga">Cargando productos desde la tienda...</p>
+            <div id="contenedor-productos" class="flex-productos"></div>
+        </section>
+
+        <!-- SECCIÓN MULTIMEDIA -->
+        <section id="multimedia" class="seccion-multimedia">
+            <h3 class="subtitulo-seccion">Conoce nuestro showroom</h3>
+            <img src="showroom.jpg" alt="Showroom Informática NG" class="img-showroom">
+        </section>
+
+        <!-- SECCIÓN RESEÑAS (Con CSS Grid) -->
+        <section id="resenas" class="seccion-resenas">
+            <h3 class="subtitulo-seccion">Lo que dicen nuestros clientes</h3>
+            <div class="grid-resenas">
+                <article class="card-resena resena-destacada">
+                    <div class="estrellas">★★★★★</div>
+                    <p>"Excelente atención y asesoramiento. Armé mi PC gamer completa con ellos y funciona de maravilla. Los precios son súper competitivos."</p>
+                    <h4>— Martín Gómez</h4>
+                </article>
+
+                <article class="card-resena">
+                    <div class="estrellas">★★★★★</div>
+                    <p>"Compré el monitor de 24 pulgadas y llegó al día siguiente en perfecto estado."</p>
+                    <h4>— Laura Fernández</h4>
+                </article>
+
+                <article class="card-resena">
+                    <div class="estrellas">★★★★☆</div>
+                    <p>"Muy buena calidad en periféricos. El teclado mecánico superó mis expectativas."</p>
+                    <h4>— Carlos Ruiz</h4>
+                </article>
+
+                <article class="card-resena">
+                    <div class="estrellas">★★★★★</div>
+                    <p>"Me solucionaron todas mis dudas por WhatsApp antes de comprar. Totalmente recomendados."</p>
+                    <h4>— Sofía Pereyra</h4>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO Y UBICACIÓN -->
+        <section id="contacto" class="seccion-contacto">
+            <div class="columna-contacto">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><i class="fa-solid fa-envelope"></i> info@informaticang.com.ar</li>
+                    <li><i class="fa-solid fa-phone"></i> +54 11 4777-0201</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> +54 9 11 3575-0007</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Obelisco, CABA - Argentina</li>
+                </ul>
+
+                <form id="form-contacto" class="form-contacto" novalidate>
+                    <h4>Envianos tu consulta</h4>
+                    <div class="campo-form">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo">
+                    </div>
+                    <div class="campo-form">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com">
+                    </div>
+                    <div class="campo-form">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" rows="3" placeholder="¿En qué te podemos ayudar?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-comprar">Enviar consulta</button>
+                    <p id="mensaje-formulario" class="mensaje-feedback" role="status"></p>
+                </form>
+            </div>
+
+            <div class="mapa-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168882005697!2d-58.38375902347952!3d-34.603738857492816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4aa9f0a6da5edb6%3A0x11eade4401639af5!2sObelisco!5e0!3m2!1ses!2sar!4v1710000000000!5m2!1ses!2sar" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Informatica NG. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
